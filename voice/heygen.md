@@ -10,8 +10,20 @@ The robotic local voices (voice/voices.md, make_vo.py) are retired. Do not use t
 | Orlaith | 314e57d116b64159b40907ddaea4015e | female | lively, informative |
 | Deirdre | 84bc506c91674034aa1d32e22903f627 | female | gentle, instructive |
 
-Rotation: one voice per video, never the same voice on two videos in a row; roughly 2 male : 1 female.
-Never use Rob's own voice clone ("Robert Whelan") — the brand rules forbid an AI clone of Rob.
+## Rob's voice clone (allowed from 2 Dec 2026)
+| Name | voice_id | Use |
+|---|---|---|
+| Robert Whelan | 198a3b8d59df4ca2a6cb2300204bdd58 | Auxilium Instagram, TikTok and Facebook videos only |
+
+Rules (Rob, 2 Dec 2026):
+- Every Instagram, TikTok and Facebook video is voiced. Never deliver a silent, captions-only video.
+- Mix: roughly half of each week's IG/TikTok/FB videos in Rob's clone, the rest in the Irish voices below. Never all clone.
+- Rob's real voice notes come first when one exists for the piece.
+- Clone scripts are first person as Rob, in his tone: plain, direct, warm, short sentences, contractions, Irish phrasing. No bragging, no "6 years", no "running several businesses".
+- Never use Rob's clone (or his avatar) on any LinkedIn (page or personal) or Google Business Profile. LinkedIn page videos use the Irish voices.
+
+## Rotation of the Irish voices
+One voice per video, never the same voice on two videos in a row; roughly 2 male : 1 female.
 Rob may narrow this list; if a "Picked:" line exists below, use only those voices.
 
 ## How to make the audio (inside a scheduled run)
@@ -23,4 +35,5 @@ Rob may narrow this list; if a "Picked:" line exists below, use only those voice
 3. Time the video's beats to the clips, join them with short gaps into one track, then:
    `ffmpeg -i silent.mp4 -i vo.wav -c:v copy -c:a aac -b:a 160k -af loudnorm=I=-14:TP=-1.5:LRA=11 -shortest out.mp4`
 4. Confirm with ffprobe there is an audio stream. In the approval doc write "Voiceover: {Name} (Irish, male/female)" and the script.
-5. If a HeyGen call fails, do not retry more than once; deliver the video silent with the script and say so.
+5. If a HeyGen call fails, retry once. If it still fails (e.g. out of credits), never deliver the video silent as ready:
+   set "Media needed: NEEDS VIDEO (voice missing)", keep the script under the piece, and say so at the top of the doc and in the email.
