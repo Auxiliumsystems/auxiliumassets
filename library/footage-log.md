@@ -15,3 +15,5 @@ Every library/inbox segment used in a published piece. Never reuse the same segm
 | Video Background Layer Settings-1794621065773.mp4 | 0.2–2.8, 4.4–6.8 | TT-3 | 2026-11-30 |
 | Video Background Layer Settings-1794621065773.mp4 | 25.0–28.2 | FB-2 | 2026-11-30 |
 | Video Background Layer Settings-1794621065773.mp4 | stills at 1.0, 5.5, 17.2, 21.0, 26.5 | A-LI-1, IG-S1, GBP-1 | 2026-11-30 |
+| Video Background Layer Settings-1794621065773.mp4 | 0.0–3.0 (panel crop, muted; opening and loop) | IG-R1 (+ IG-S2 cut-down) | 2026-12-07 |
+| Video Background Layer Settings-1794621065773.mp4 | 0.0–3.0, 4.3–7.1 (panel crop, muted) | IG-R2 | 2026-12-07 |
