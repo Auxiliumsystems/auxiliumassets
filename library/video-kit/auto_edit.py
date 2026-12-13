@@ -17,7 +17,7 @@ import json, sys, subprocess, re, difflib, os
 HERE = os.path.dirname(os.path.abspath(__file__)); J = json.load(open(sys.argv[1])); FPS = 25
 snap = lambda t: round(t * FPS) / FPS
 def probe(f): return float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f],capture_output=True,text=True).stdout.strip())
-subprocess.run(['ffmpeg','-v','error','-y','-i',J['presenter'],'-vn','-ac','1','-ar','16000','voice.tmp.wav'],check=True)
+subprocess.run(['ffmpeg','-v','error','-y','-i',J['presenter'],'-vn','-ac','1','-ar','16000','-c:a','pcm_s16le','voice.tmp.wav'],check=True)
 PYW = os.environ.get('WHISPER_PY','/usr/bin/python3')
 if subprocess.run([PYW,'-c','import faster_whisper'],capture_output=True).returncode: subprocess.run([PYW,'-m','pip','install','-q','faster-whisper'])
 subprocess.run([PYW,os.path.join(HERE,'transcribe.py'),'voice.tmp.wav','words.tmp.json',J['script']],check=True)
