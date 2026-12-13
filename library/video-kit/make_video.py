@@ -9,9 +9,11 @@ spec.json:
                 {"src":"broll-01.mp4","start":1.72,"end":4.6,"in":1.6,"gamma":1.35}, ... ],
   "words": [["Quick",0.21,0.47], ...],          # display text (add punctuation), start, end in seconds
   "emphasis": ["owners.","closed."],            # tokens drawn in teal
-  "chips": [{"text":"SUNDAY  21:50","start":1.76,"end":9.76}] }
+  "chips": [{"text":"SUNDAY  21:50","start":1.76,"end":9.76}],
+  "label": "Presenter and footage are AI-generated" }   # optional, small, bottom-left: stories only
 Rules: segments are contiguous, start at 0, "p" segments show the presenter, the last segment should be "p".
-Keep every "p" segment to about 3 seconds or less and change zoom between them (1.07 / 1.27 / 1.12)."""
+The last segment must end 0.3-0.6 s after the last word. The presenter picture is static (no added camera movement).
+Keep every "p" segment to about 3 seconds or less; zoom 1.0-1.12 only (no big punch-in: it makes the mouth the whole screen)."""
 import json, subprocess, sys, wave
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -66,8 +68,10 @@ def chips(d,t):
             xx=x+64
             for ch in text[:max(1,int(len(text)*ease((t-s)/0.5)))]:
                 d.text((xx,y+8),ch,font=f,fill=(255,255,255,int(255*k))); xx+=d.textlength(ch,font=f)+6
+def label(d):
+    if S.get('label'): d.text((70,1452),S['label'],font=M(24),fill=(255,255,255,150),stroke_width=2,stroke_fill=(6,12,26,110))
 def overlay(i):
-    t=i/FPS; img=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(img); chips(d,t); caption(d,t); a=0
+    t=i/FPS; img=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(img); chips(d,t); label(d); caption(d,t); a=0
     for s in SEG[1:]:
         if 0<=i-s['f0']<3: a=max(a,int(120*(1-(i-s['f0'])/3)))
     if a: img=Image.alpha_composite(img,Image.new('RGBA',(W,H),(255,255,255,a)))
@@ -97,11 +101,11 @@ def music():
     w=wave.open('music.tmp.wav','wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((x*32767).astype('<i2').tobytes()); w.close()
 # ---- picture
 np_=sum(1 for s in SEG if s['src']=='p'); ins=['-i',S['presenter']]
-fc=[f"[0:v]fps={FPS},scale={W}:{H}:flags=lanczos,tpad=stop_mode=clone:stop_duration=3,split={np_}"+''.join(f'[p{i}]' for i in range(np_))]; pi=0; bi=1; lab=[]
+fc=[f"[0:v]fps={FPS}:start_time=0,scale={W}:{H}:flags=lanczos,tpad=stop_mode=clone:stop_duration=3,split={np_}"+''.join(f'[p{i}]' for i in range(np_))]; pi=0; bi=1; lab=[]
 for j,s in enumerate(SEG):
     if s['src']=='p':
         z=s.get('zoom',1.07); cw,ch=int(1080/z)//2*2,int(1920/z)//2*2
-        fc.append(f"[p{pi}]trim=start_frame={s['f0']}:end_frame={s['f1']},setpts=PTS-STARTPTS,crop={cw}:{ch}:'{(1080-cw)//2}+{(1080-cw)*0.38:.1f}*(0.7*sin(2*PI*0.23*t)+0.3*sin(2*PI*0.61*t+1))':'{int((1920-ch)*0.28)}+{(1920-ch)*0.2:.1f}*(0.7*sin(2*PI*0.19*t+2)+0.3*sin(2*PI*0.53*t))',scale={W}:{H}:flags=lanczos,setsar=1[v{j}]"); pi+=1
+        fc.append(f"[p{pi}]trim=start_frame={s['f0']}:end_frame={s['f1']},setpts=PTS-STARTPTS,crop={cw}:{ch}:{(1080-cw)//2}:{int((1920-ch)*0.28)},scale={W}:{H}:flags=lanczos,setsar=1[v{j}]"); pi+=1
     else:
         ins+=['-ss',f"{s.get('in',0):.3f}",'-i',s['src']]; g=f"eq=gamma={s['gamma']}," if s.get('gamma') else ''
         fc.append(f"[{bi}:v]fps={FPS},{g}scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},tpad=stop_mode=clone:stop_duration=3,trim=end_frame={s['f1']-s['f0']},setpts=PTS-STARTPTS,setsar=1[v{j}]"); bi+=1
@@ -113,6 +117,9 @@ for i in range(NF): ff.stdin.write(overlay(i).tobytes())
 ff.stdin.close(); assert ff.wait()==0
 music()
 subprocess.run(['ffmpeg','-v','error','-y','-i','graded.tmp.mp4','-i',S['presenter'],'-i','music.tmp.wav','-filter_complex',
- "[1:a]aresample=48000,aformat=channel_layouts=stereo,apad,asplit=2[voice][key];[2:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.4[bed];[bed][key]sidechaincompress=threshold=0.03:ratio=6:attack=15:release=300[duck];[voice][duck]amix=inputs=2:duration=shortest:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=11[mix]",
+ "[1:a]aresample=48000,aformat=channel_layouts=stereo,apad,asplit=2[voice][key];[2:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.4,apad[bed];[bed][key]sidechaincompress=threshold=0.03:ratio=6:attack=15:release=300[duck];[voice][duck]amix=inputs=2:duration=shortest:normalize=0,apad=pad_dur=5,loudnorm=I=-16:TP=-1.5:LRA=11[mix]",
  '-map','0:v:0','-map','[mix]','-c:v','copy','-c:a','aac','-b:a','192k','-ar','48000','-t',f'{D:.3f}','-movflags','+faststart','out.tmp.mp4'],check=True)
+pr=lambda st: float(subprocess.run(['ffprobe','-v','error','-select_streams',st,'-show_entries','stream=duration','-of','csv=p=0','out.tmp.mp4'],capture_output=True,text=True).stdout.strip())
+assert abs(pr('a:0')-D)<0.06 and abs(pr('v:0')-D)<0.06, f'audio {pr("a:0")} / video {pr("v:0")} do not match {D}: the end of the voice would be cut'
+assert D>=words[-1][2]+0.25, 'the last segment must end at least 0.25 s after the last word ends'
 subprocess.run(['mv','out.tmp.mp4',S['out']],check=True); print('built',S['out'],'frames',NF,'seconds',D)
