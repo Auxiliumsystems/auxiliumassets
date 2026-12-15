@@ -22,3 +22,7 @@ Uses, w/c 2026-12-14 (edit run 13 Dec 2026, 10 presenter + footage remakes; only
 - broll-06: FB-1, TT-2, A-LI-3, IG-R2, TT-3, TT-4
 - broll-07: TT-2, A-LI-3, IG-R2, TT-3, IG-R4, TT-4
 - broll-08: FB-1, A-LI-3, TT-3, TT-4
+
+Uses, w/c 2026-12-14 (edit run 15 Dec 2026, v4 remakes):
+- IG-R3 v4: broll-02, broll-03, broll-01, broll-07, broll-06
+- IG-R4 v4: broll-02, broll-03, broll-04, broll-07, broll-05
