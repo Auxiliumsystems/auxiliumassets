@@ -12,6 +12,10 @@ Cinematic cutaway shots for presenter + footage videos. Copies are in library/br
 | broll-06-hands-notebook-front-desk.mp4 | d6ad7148f1ed4c04a8d42f60dfc5fa32 | Hands writing tally marks in a notebook at a gym front desk, morning light | new 13 Dec 2026 (edit run) |
 | broll-07-woman-walks-in-evening.mp4 | fb9b16b1f5d74d02bdb3abf0a3c9ce7e | Woman in a winter coat, seen from behind, walks into a gym reception at dusk | new 13 Dec 2026 (edit run) |
 | broll-08-empty-gym-floor-night.mp4 | ea58b9ecb7df4d8d81562b18a474b1b8 | Empty gym floor late in the evening, racks and plates, slow sideways move | new 13 Dec 2026 (edit run) |
+| broll-09-hand-turns-planner-page.mp4 | dbbf536ec3d148fda71d77cc294acc55 | A hand turns over a page of a paper planner pinned by a gym front desk, daylight | new 20 Dec 2026 |
+| broll-10-quiet-gym-floor-afternoon.mp4 | e543110c4cb449c0bc4b3c00cd76710b | Nearly empty gym floor on a weekday afternoon, one person training in the distance | new 20 Dec 2026 |
+| broll-11-packed-gym-evening.mp4 | 16e6b71099b1406d99d50cd015a614e3 | Packed gym on a winter evening, people at every rack, seen from the side and behind | new 20 Dec 2026 |
+| broll-12-phone-lights-up-tinsel-table.mp4 | e5154616835d491bbd790592a7ec2d69 | Phone lights up on a kitchen table beside tinsel and a plate of leftovers, no people | new 20 Dec 2026 |
 
 Uses, w/c 2026-12-14 (edit run 13 Dec 2026, 10 presenter + footage remakes; only 8 shots exist, so most shots appear in more than two videos this week):
 - broll-01: TT-2, A-LI-3, FB-2, IG-R3, TT-3
@@ -26,3 +30,12 @@ Uses, w/c 2026-12-14 (edit run 13 Dec 2026, 10 presenter + footage remakes; only
 Uses, w/c 2026-12-14 (edit run 15 Dec 2026, v4 remakes):
 - IG-R3 v4: broll-02, broll-03, broll-01, broll-07, broll-06
 - IG-R4 v4: broll-02, broll-03, broll-04, broll-07, broll-05
+
+Uses, w/c 2026-12-21 (build 20 Dec 2026):
+- IG-R1 (+ FB-1): broll-10, broll-02, broll-03, broll-05, broll-07
+- TT-1: broll-11, broll-07, broll-11, broll-06, broll-10, broll-05
+- IG-R4: broll-12, broll-02, broll-01, broll-04
+- TT-3: broll-03, broll-09, broll-04, broll-06, broll-08
+- IG-R3 (+ A-LI-3): broll-08, broll-03, broll-06, broll-02, broll-12
+- FB-2: broll-12, broll-02, broll-03, broll-05, broll-10, broll-07
+- TT-4: broll-03, broll-04, broll-05, broll-07
