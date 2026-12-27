@@ -39,3 +39,13 @@ Uses, w/c 2026-12-21 (build 20 Dec 2026):
 - IG-R3 (+ A-LI-3): broll-08, broll-03, broll-06, broll-02, broll-12
 - FB-2: broll-12, broll-02, broll-03, broll-05, broll-10, broll-07
 - TT-4: broll-03, broll-04, broll-05, broll-07
+| broll-13-new-years-eve-sofa-phone.mp4 | ea81bfda851557a2af0f22330e95b2d8 | Woman seen from behind on a sofa on New Year's Eve, phone in hand, fireworks blurred on the TV, fairy lights | new 27 Dec 2026 |
+| broll-14-reception-six-pm-empty-chair.mp4 | 8e1f9de56b3c53a3b4d9f64d3004d97e | Small gym reception at 6pm in winter, empty chair by the desk, coach seen from the side and behind checking a clipboard | new 27 Dec 2026 |
+
+Uses, w/c 2026-12-28 (build 27 Dec 2026):
+- IG-R1 (+ FB-1): broll-11, broll-02, broll-03, broll-04, broll-06, broll-05
+- TT-1: broll-14, broll-10, broll-04, broll-02, broll-03, broll-06, broll-05
+- IG-R3 (+ A-LI-3, FB-2): broll-13, broll-13, broll-12, broll-03, broll-01, broll-05
+- TT-3: broll-03, broll-11, broll-06, broll-10, broll-05, broll-11
+- IG-R2: broll-05 (blurred, behind the phone mock-up)
+- TT-4: broll-01, broll-12, broll-04, broll-06, broll-03, broll-05
