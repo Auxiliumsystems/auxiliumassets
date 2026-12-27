@@ -47,5 +47,5 @@ Uses, w/c 2026-12-28 (build 27 Dec 2026):
 - TT-1: broll-14, broll-10, broll-04, broll-02, broll-03, broll-06, broll-05
 - IG-R3 (+ A-LI-3, FB-2): broll-13, broll-13, broll-12, broll-03, broll-01, broll-05
 - TT-3: broll-03, broll-11, broll-06, broll-10, broll-05, broll-11
-- IG-R2: broll-05 (blurred, behind the phone mock-up)
+- IG-R2: broll-07, broll-04, broll-03, broll-05 (blurred, behind the phone mock-up), broll-06
 - TT-4: broll-01, broll-12, broll-04, broll-06, broll-03, broll-05
